@@ -1,0 +1,13 @@
+# Internal keys => English (all other texts are written in English in the code)
+left single => Left click
+left double => Left double click
+left press => Hold down left button
+left release => Release left button
+right single => Right click
+right double => Right double click
+right press => Hold down right button
+right release => Release right button
+middle single => Middle click
+middle double => Middle double click
+middle press => Hold down middle button
+middle release => Release middle button

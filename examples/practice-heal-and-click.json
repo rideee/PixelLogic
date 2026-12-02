@@ -1,0 +1,253 @@
+{
+  "format": "PixelLogic profile",
+  "version": 1,
+  "name": "Example - heal and click",
+  "repeatMain": false,
+  "functions": [
+    {
+      "name": "Main",
+      "blocks": [
+        {
+          "type": "if",
+          "note": "Safety: do nothing when the practice window is not in place",
+          "slots": [
+            {
+              "kind": "if",
+              "condition": {
+                "type": "pixel",
+                "not": true,
+                "props": {
+                  "x": 121,
+                  "y": 161,
+                  "color": "#3B7DF0"
+                }
+              },
+              "blocks": [
+                {
+                  "type": "log",
+                  "props": {
+                    "text": "Open the practice window first (menu ⋯ at the top)."
+                  }
+                },
+                {
+                  "type": "stop"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "click",
+          "note": "Gives the practice window the keyboard focus",
+          "props": {
+            "x": 340,
+            "y": 312
+          },
+          "condition": {
+            "type": "always"
+          }
+        },
+        {
+          "type": "setvar",
+          "props": {
+            "name": "heals",
+            "value": 0
+          }
+        },
+        {
+          "type": "timer",
+          "props": {
+            "timer": "session"
+          }
+        },
+        {
+          "type": "sleep",
+          "props": {
+            "ms": 200
+          }
+        },
+        {
+          "type": "while",
+          "note": "Ends when you switch to another window, or at the safety limit of 10 minutes",
+          "props": {
+            "timeoutSec": 600
+          },
+          "condition": {
+            "type": "window",
+            "props": {
+              "title": "PixelLogic practice"
+            }
+          },
+          "slots": [
+            {
+              "kind": "body",
+              "blocks": [
+                {
+                  "type": "if",
+                  "slots": [
+                    {
+                      "kind": "if",
+                      "condition": {
+                        "type": "image",
+                        "props": {
+                          "x": 140,
+                          "y": 392,
+                          "w": 120,
+                          "h": 48,
+                          "image": "iVBORw0KGgoAAAANSUhEUgAAAHgAAAAwCAYAAADab77TAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJRSURBVHhe7doxihxBFETBvf8FdRzJj4LOWnjyyginIPsxfHd+fn5+/v7G3z//l73Ffc3e4r5m78Lx8Mlgzd7ivmZvcV+zd+F4+GSwZm9xX7O3uK/Zu3A8fDJYs7e4r9lb3NfsXTgePhms2Vvc1+wt7mv2LhwPnwzW7C3ua/YW9zV7F46HTwZr9hb3NXuL+5q9C8fDJ4M1e4v7mr3Ffc3ehePhk8GavcV9zd7ivmbvwvHwyWDN3uK+Zm9xX7N34Xj4ZLBmb3Ffs7e4r9m7cDx8Mlizt7iv2Vvc1+xNfmA5PjC4r9lb3NfsLe5r78Axe4v72jtwzN7ivvYOHLO3uK+9A8fsLe5r78Axe4v72jtwzN7ivvYOHLO3uK+9A8fsLe5r78Axe4v72jtwzN7ivvYOHLO3uK/9+sC/5Q9a3NfsLe5r9hb3yzvw4L5mb3G/vAMP7mv2FvfLO/DgvmZvcb+8Aw/ua/YW98s78OC+Zm9xv7wDD+5r9hb3yzvw4L5mb3G/vAMP7mv2FvfLO/DgvmZvcb+8Aw/ua/YW98s78OC+Zm9xv7w/vg/2Fvc1exeOh08Ga/YW9zV7i/uavQvHwyeDNXuL+5q9xX3N3oXj4ZPBmr3Ffc3e4r5m78Lx8Mlgzd7ivmZvcV+zd+F4+GSwZm9xX7O3uK/Zu3A8fDJYs7e4r9lb3NfsXTgePhms2Vvc1+wt7mv2LhwPnwzW7C3ua/YW9zV7F46HTwZr9hb3NXuL+5q9C8fDJ4M1e4v7mr3Ffc3ehePhk8GavcV9zd7ivmZv+Qd5E0Yg1fljbgAAAABJRU5ErkJggg==",
+                          "threshold": 90
+                        }
+                      },
+                      "blocks": [
+                        {
+                          "type": "alert",
+                          "note": "Calls you and waits",
+                          "props": {
+                            "sound": "alarm",
+                            "message": "CAPTCHA - solve it, then press Resume",
+                            "pause": true
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "else",
+                      "blocks": [
+                        {
+                          "type": "call",
+                          "props": {
+                            "function": "Heal if needed",
+                            "arg:presses": 3
+                          }
+                        },
+                        {
+                          "type": "every",
+                          "note": "Timer: at most once every 2 seconds",
+                          "props": {
+                            "seconds": 2
+                          },
+                          "slots": [
+                            {
+                              "kind": "body",
+                              "blocks": [
+                                {
+                                  "type": "click",
+                                  "note": "5 clicks, 8 per second ± 25 ms, scattered around the target",
+                                  "props": {
+                                    "x": 340,
+                                    "y": 312,
+                                    "repeat": "times",
+                                    "count": 5,
+                                    "unit": "cps",
+                                    "interval": 8,
+                                    "jitter": 25,
+                                    "scatter": "rect",
+                                    "dx": 60,
+                                    "dy": 30
+                                  },
+                                  "condition": {
+                                    "type": "always"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "if",
+                  "slots": [
+                    {
+                      "kind": "if",
+                      "condition": {
+                        "type": "elapsed",
+                        "props": {
+                          "timer": "session",
+                          "seconds": 120
+                        }
+                      },
+                      "blocks": [
+                        {
+                          "type": "alert",
+                          "props": {
+                            "message": "Example finished after 2 minutes"
+                          }
+                        },
+                        {
+                          "type": "break"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Heal if needed",
+      "note": "Presses the healing key when the health bar is below 70%.",
+      "params": [
+        "presses"
+      ],
+      "blocks": [
+        {
+          "type": "if",
+          "note": "IF NOT: the region is less than 70% similar to the full bar",
+          "slots": [
+            {
+              "kind": "if",
+              "condition": {
+                "type": "image",
+                "not": true,
+                "props": {
+                  "x": 140,
+                  "y": 212,
+                  "w": 300,
+                  "h": 20,
+                  "image": "iVBORw0KGgoAAAANSUhEUgAAASwAAAAUCAYAAAA3IwABAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABiSURBVHhe7dQxEQAgEMAwJL1/NTiBHQX0LkOWCujaMwegYL0B4FeGBWQYFpBhWECGYQEZhgVkGBaQYVhAhmEBGYYFZBgWkGFYQIZhARmGBWQYFpBhWECGYQEZhgVkGBaQcQElL6edO/q3HAAAAABJRU5ErkJggg==",
+                  "threshold": 70
+                }
+              },
+              "blocks": [
+                {
+                  "type": "key",
+                  "note": "Repeated key with random timing",
+                  "props": {
+                    "keys": 1,
+                    "repeat": "times",
+                    "count": "presses",
+                    "interval": 250,
+                    "jitter": 60
+                  },
+                  "condition": {
+                    "type": "always"
+                  }
+                },
+                {
+                  "type": "setvar",
+                  "props": {
+                    "name": "heals",
+                    "op": "add",
+                    "value": 1
+                  }
+                },
+                {
+                  "type": "log",
+                  "props": {
+                    "text": "Healed - {heals} so far"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
